@@ -1,0 +1,13 @@
+CREATE TABLE PRODUCT (
+    SKU_CODE        VARCHAR2(100)   PRIMARY KEY,
+    PRODUCT_SERIES  VARCHAR2(100)   NOT NULL,
+    NAME            VARCHAR2(255)   NOT NULL,
+    SIZE            VARCHAR2(10)    NOT NULL,
+    OVERHEAD_COST   NUMBER(10,4)    NOT NULL,
+    COST            NUMBER(10,4)    NOT NULL,
+    IS_ACTIVE       VARCHAR2(1)     NOT NULL
+);
+
+-- Optional: Add a CHECK constraint for IS_ACTIVE to allow only 'Y' or 'N'
+ALTER TABLE PRODUCT
+ADD CONSTRAINT chk_is_active CHECK (IS_ACTIVE IN ('Y', 'N'));
